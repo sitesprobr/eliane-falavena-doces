@@ -1,23 +1,25 @@
 var data = {
-  brigadeiros: [
-    ["Brigadeiro Tradicional", "cento • chocolate ao leite", 89.90],
-    ["Brigadeiro Gourmet", "cento • sabores especiais", 119.90],
-    ["Beijinho", "cento • coco e leite condensado", 89.90]
-  ],
-  docinhos: [
-    ["Ninho com Nutella", "unidade", 3.50],
-    ["Ferrero Rocher", "unidade", 4],
-    ["Casadinho", "unidade", 3],
-    ["Morango do amor", "unidade", 5]
-  ],
   bolos: [
-    ["Bolo Vulcão", "tamanho a combinar", 0],
-    ["Bolo de Pote", "300ml", 15],
-    ["Bolo Caseiro", "fatia", 8]
-  ],
-  tortas: [
-    ["Torta de Limão", "fatia", 12],
-    ["Torta Holandesa", "fatia", 14],
-    ["Torta de Morango", "fatia", 13]
+    ["Fatias de Ninho com Frutas Vermelhas", "baunilha, com recheio de ninho e frutas vermelhas", 23],
+    ["Fatias Kinder Bueno", "massa black, recheio de chocolate", 25],
+    ["Fatia de Torta de Maracujá com Chocolate", "massa base bolacha maisena", 24],
+    ["Torta Pink Lemonade", "torta base branca, mousse de limonada rosa", 23],
+    ["Pedaços Gelados Morango Cravejado", "massa branca, creme de ninho", 16],
+    ["Choconinho", "bolo gelado, massa de chocolate", 16],
+    ["Kinder Bueno", "bolo massa chocolate macia", 16],
+    ["Bolo Gelado no Pote - Ninho com Abacaxi", "sabor ninho com abacaxi e mousse", 16],
+    ["Bolo Gelado no Pote - Maracujá com Chocolate", "pote", 16],
+    ["Bolo Gelado Três Amores", "massa chocolate, recheio de brigadeiro", 16],
+    ["Bolo Gelado de Kinder Bueno", "massa chocolate", 17],
+    ["Bolo Gelado de Brigadeiro", "massa chocolate", 16],
+    ["Bolo Gelado Dois Amores", "massa chocolate", 16],
+    ["Bolo Gelado de Ninho com Nutella", "massa chocolate", 16],
+    ["Bolo Gelado de Ninho com Frutas Vermelhas", "massa chocolate", 16],
+    ["Bolo Gelado Ninho com Frutas Vermelhas", "bolo gelado", 14],
+    ["Bolo Gelado Ninho com Morangos", "bolo gelado", 14],
+    ["Ninho com Abacaxi e Doce de Leite", "bolo gelado, massa branca", 14],
+    ["Olho de Sogra", "bolo gelado, massa branca", 14],
+    ["Sensação", "bolo gelado, massa de chocolate", 14],
+    ["Prestígio", "bolo gelado, massa de chocolate", 14]
   ]
 };
