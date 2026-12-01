@@ -9,14 +9,15 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #faf3ee;
-      --card: #fff;
-      --ink: #4a3a34;
-      --muted: #9a8578;
-      --accent: #b76e79;
-      --accent2: #caa05a;
-      --gold: #caa05a;
-      --line: #efe2d8;
+      --bg: #f6ebe4;
+      --card: #fffaf6;
+      --ink: #5a3826;
+      --muted: #a98a78;
+      --accent: #c48a7a;
+      --accent2: #b9826e;
+      --gold: #cფ;
+      --gold: #c9a27f;
+      --line: #ecd9cd;
       color-scheme: light;
     }
 
@@ -31,15 +32,15 @@
       padding-bottom: 96px;
       position: relative;
       overflow-x: hidden;
-      background: radial-gradient(130% 70% at 50% 0%, #f3e4da 0%, #faf3ee 55%);
+      background: radial-gradient(130% 70% at 50% 0%, #f0ddd0 0%, #f6ebe4 55%);
       background-attachment: fixed;
     }
 
     .brilhos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
     .brilhos span {
-      position: absolute; top: -30px; color: #d9b98a; opacity: 0;
+      position: absolute; top: -30px; color: #d8aE8f; color: #d6a98e; opacity: 0;
       animation: cairBrilho linear infinite; user-select: none; font-size: 18px;
-      text-shadow: 0 0 8px rgba(217,185,138,.8);
+      text-shadow: 0 0 8px rgba(214,169,142,.8);
     }
     @keyframes cairBrilho {
       0% { transform: translateY(-30px) rotate(0); opacity: 0 }
@@ -50,36 +51,35 @@
 
     main { max-width: 620px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 1 }
 
-    .demo-tag { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; text-align: center; font-weight: 700; font-size: 12.5px; letter-spacing: .5px; padding: 7px 10px; position: relative; z-index: 2 }
+    .demo-tag { background: linear-gradient(90deg, var(--accent), var(--gold)); color: #fff; text-align: center; font-weight: 700; font-size: 12.5px; letter-spacing: .5px; padding: 7px 10px; position: relative; z-index: 2 }
 
     header { text-align: center; padding: 26px 0 8px; overflow: visible }
     .logo {
-      width: 170px; max-width: 55%; height: auto; object-fit: contain; margin: 6px auto 8px; display: block;
-      border-radius: 50%;
-      filter: drop-shadow(0 6px 16px rgba(183,110,121,.3));
+      width: 180px; max-width: 58%; height: auto; object-fit: contain; margin: 6px auto 8px; display: block;
+      filter: drop-shadow(0 6px 16px rgba(196,138,122,.35));
       animation: logoEntra .9s ease both, logoFlutua 3.6s ease-in-out .9s infinite;
     }
     @keyframes logoEntra { 0% { opacity: 0; transform: scale(.7) } 60% { transform: scale(1.05) } 100% { opacity: 1; transform: scale(1) } }
     @keyframes logoFlutua { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
     .titulo {
       font-family: 'Playfair Display', serif; font-weight: 700; font-size: 40px; line-height: 1.1; margin: 6px 0 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
-      filter: drop-shadow(0 2px 4px rgba(183,110,121,.2));
+      background: linear-gradient(90deg, var(--ink), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(90,56,38,.15));
     }
     .tag { color: var(--muted); margin: 8px 0 0; font-weight: 700; letter-spacing: .3px }
     .divisor { width: 110px; height: 3px; margin: 14px auto 0; border-radius: 3px;
-      background: linear-gradient(90deg, transparent, var(--accent2), transparent) }
+      background: linear-gradient(90deg, transparent, var(--gold), transparent) }
 
     .cat {
       font-family: 'Playfair Display', serif; font-weight: 700; font-size: 27px; color: #fff;
-      background: linear-gradient(90deg, var(--accent), var(--accent2)); padding: 7px 26px; border-radius: 999px;
-      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 14px rgba(183,110,121,.3);
+      background: linear-gradient(90deg, var(--accent), var(--gold)); padding: 7px 26px; border-radius: 999px;
+      margin: 28px auto 6px; text-align: center; display: inline-block; box-shadow: 0 4px 14px rgba(196,138,122,.3);
     }
     .cat-wrap { text-align: center }
     .cat-nota { color: var(--muted); font-size: 13px; font-weight: 600; margin: 4px 0 14px }
 
-    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(183,110,121,.08); transition: transform .2s ease, box-shadow .2s ease }
-    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(183,110,121,.16) }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 12px rgba(196,138,122,.1); transition: transform .2s ease, box-shadow .2s ease }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(196,138,122,.18) }
     .item .esq { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0 }
     .item .nome-wrap { flex: 1; min-width: 0 }
     .item .nome { font-weight: 700; font-size: 16.5px; color: var(--ink) }
@@ -97,7 +97,7 @@
     .pix { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 20px; margin-top: 22px; text-align: center; display: none }
     .pix .pix-tit { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 22px; color: var(--accent); margin: 0 }
     .pix .pix-sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px }
-    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f7ece3; border: 1px dashed var(--accent2); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
+    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #f6e7dd; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
     .pix .pix-chave .pix-valor { font-weight: 800; color: var(--accent); word-break: break-all; text-align: left; font-size: 15px }
     .pix .pix-copiar { flex: none; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: 700 13px inherit; padding: 10px 16px; cursor: pointer }
     .pix .pix-copiar.ok { background: #2e9e4f }
@@ -107,7 +107,7 @@
     .pagamento { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
     .pagamento .pag-tit { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px; color: var(--accent); margin: 0 0 12px }
     .pagamento .pag-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
-    .pagamento .pag-opt { display: inline-flex; align-items: center; gap: 7px; background: #f7ece3; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px }
+    .pagamento .pag-opt { display: inline-flex; align-items: center; gap: 7px; background: #f6e7dd; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px }
 
     .info { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 18px; text-align: center }
     .info p { margin: 5px 0 }
@@ -115,10 +115,10 @@
     .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px }
 
     .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 10 }
-    .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
+    .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
     .bar button:not(:disabled) { animation: pulsaBtn 2s ease-in-out infinite }
     .bar button:disabled { opacity: .45; cursor: default; animation: none }
-    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(183,110,121,.45) } 70% { box-shadow: 0 0 0 12px rgba(183,110,121,0) } }
+    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(196,138,122,.45) } 70% { box-shadow: 0 0 0 12px rgba(196,138,122,0) } }
 
     .overlay { position: fixed; inset: 0; background: rgba(60,40,35,.45); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
     .overlay.aberto { opacity: 1; pointer-events: auto }
