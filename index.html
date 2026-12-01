@@ -145,31 +145,19 @@
 </head>
 
 <body>
-  <div class="demo-tag">✨ Prévia / demonstração — valores e contatos de exemplo ✨</div>
+  <div class="demo-tag">✨ Prévia / demonstração — valores de exemplo, contatos ainda não configurados ✨</div>
   <div class="brilhos" id="brilhos" aria-hidden="true"></div>
   <main>
     <header>
       <img class="logo" id="logo" src="logo.png" alt="Eliane Falavena Doces">
       <h1 class="titulo">Eliane Falavena Doces</h1>
-      <p class="tag">🍰 Doces artesanais feitos com carinho</p>
+      <p class="tag">🍰 Bolos gelados e fatias artesanais</p>
       <div class="divisor"></div>
     </header>
 
-    <div class="cat-wrap"><div class="cat">🍫 Brigadeiros (cento)</div></div>
-    <p class="cat-nota">Feitos sob encomenda • escolha o sabor ao pedir</p>
-    <div id="brigadeiros"></div>
-
-    <div class="cat-wrap"><div class="cat">🧁 Docinhos (unidade)</div></div>
-    <p class="cat-nota">Perfeitos pra festas e presentes 🎁</p>
-    <div id="docinhos"></div>
-
-    <div class="cat-wrap"><div class="cat">🎂 Bolos</div></div>
-    <p class="cat-nota">Caseiros, de pote e especiais 😋</p>
+    <div class="cat-wrap"><div class="cat">🍰 Bolos Gelados &amp; Fatias</div></div>
+    <p class="cat-nota">Feitos com carinho • monte seu pedido e chame no WhatsApp 💛</p>
     <div id="bolos"></div>
-
-    <div class="cat-wrap"><div class="cat">🍰 Tortas</div></div>
-    <p class="cat-nota">Fatias generosas e cremosas 💛</p>
-    <div id="tortas"></div>
 
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
@@ -194,7 +182,7 @@
     <div class="info">
       <p>🍰 Monte seu pedido e chame no WhatsApp!</p>
       <a class="zap" id="zap-link" href="#" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>
-      <p style="color:var(--muted);font-size:12px;margin-top:12px">Esta é uma prévia de demonstração. Contatos e preços são de exemplo.</p>
+      <p style="color:var(--muted);font-size:12px;margin-top:12px">Esta é uma prévia de demonstração. Os contatos serão configurados na versão final.</p>
     </div>
   </main>
 
@@ -216,7 +204,7 @@
       <label for="c-end">Endereço de entrega (ou retirada)</label>
       <input id="c-end" type="text" placeholder="Rua, número, bairro — ou 'vou retirar'">
       <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: sabores, data de entrega...">
+      <input id="c-obs" type="text" placeholder="Ex: data de entrega, recado...">
     </div>
     <div class="drawer-rodape">
       <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
@@ -300,10 +288,7 @@
       });
     }
 
-    render("brigadeiros", "brigadeiros", data.brigadeiros);
-    render("docinhos", "docinhos", data.docinhos);
     render("bolos", "bolos", data.bolos);
-    render("tortas", "tortas", data.tortas);
 
     (function () {
       var els = document.querySelectorAll(".reveal");
