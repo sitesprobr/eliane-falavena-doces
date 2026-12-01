@@ -1,9 +1,5 @@
 var data = {
-  bolos: [
-    ["Fatias de Ninho com Frutas Vermelhas", "baunilha, com recheio de ninho e frutas vermelhas", 23],
-    ["Fatias Kinder Bueno", "massa black, recheio de chocolate", 25],
-    ["Fatia de Torta de Maracujá com Chocolate", "massa base bolacha maisena", 24],
-    ["Torta Pink Lemonade", "torta base branca, mousse de limonada rosa", 23],
+  gelados: [
     ["Pedaços Gelados Morango Cravejado", "massa branca, creme de ninho", 16],
     ["Choconinho", "bolo gelado, massa de chocolate", 16],
     ["Kinder Bueno", "bolo massa chocolate macia", 16],
@@ -21,5 +17,13 @@ var data = {
     ["Olho de Sogra", "bolo gelado, massa branca", 14],
     ["Sensação", "bolo gelado, massa de chocolate", 14],
     ["Prestígio", "bolo gelado, massa de chocolate", 14]
+  ],
+  fatias: [
+    ["Fatias de Ninho com Frutas Vermelhas", "baunilha, com recheio de ninho e frutas vermelhas", 23],
+    ["Fatias Kinder Bueno", "massa black, recheio de chocolate", 25]
+  ],
+  tortas: [
+    ["Torta Pink Lemonade", "torta base branca, mousse de limonada rosa", 23],
+    ["Fatia de Torta de Maracujá com Chocolate", "massa base bolacha maisena", 24]
   ]
 };
