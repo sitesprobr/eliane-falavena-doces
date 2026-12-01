@@ -157,9 +157,17 @@
       <div class="divisor"></div>
     </header>
 
-    <div class="cat-wrap"><div class="cat">🍰 Bolos Gelados &amp; Fatias</div></div>
-    <p class="cat-nota">Feitos com carinho • monte seu pedido e chame no WhatsApp 💛</p>
-    <div id="bolos"></div>
+    <div class="cat-wrap"><div class="cat">🧁 Bolos Gelados</div></div>
+    <p class="cat-nota">Cremosos e geladinhos • escolha seus sabores 💛</p>
+    <div id="gelados"></div>
+
+    <div class="cat-wrap"><div class="cat">🍰 Fatias de Bolo</div></div>
+    <p class="cat-nota">Fatias generosas, recheios especiais 🤤</p>
+    <div id="fatias"></div>
+
+    <div class="cat-wrap"><div class="cat">🥮 Tortas de Vitrine</div></div>
+    <p class="cat-nota">Cremosas e irresistíveis ✨</p>
+    <div id="tortas"></div>
 
     <div class="pix" id="pix-box">
       <p class="pix-tit">💳 Pagamento via Pix</p>
@@ -290,7 +298,9 @@
       });
     }
 
-    render("bolos", "bolos", data.bolos);
+    render("gelados", "gelados", data.gelados);
+    render("fatias", "fatias", data.fatias);
+    render("tortas", "tortas", data.tortas);
 
     (function () {
       var els = document.querySelectorAll(".reveal");
