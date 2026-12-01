@@ -54,10 +54,13 @@
 
     header { text-align: center; padding: 26px 0 8px; overflow: visible }
     .logo {
-      width: 170px; max-width: 55%; height: auto; object-fit: contain; margin: 6px auto 8px; display: none;
+      width: 170px; max-width: 55%; height: auto; object-fit: contain; margin: 6px auto 8px; display: block;
       border-radius: 50%;
       filter: drop-shadow(0 6px 16px rgba(183,110,121,.3));
+      animation: logoEntra .9s ease both, logoFlutua 3.6s ease-in-out .9s infinite;
     }
+    @keyframes logoEntra { 0% { opacity: 0; transform: scale(.7) } 60% { transform: scale(1.05) } 100% { opacity: 1; transform: scale(1) } }
+    @keyframes logoFlutua { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
     .titulo {
       font-family: 'Playfair Display', serif; font-weight: 700; font-size: 40px; line-height: 1.1; margin: 6px 0 2px;
       background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -138,7 +141,7 @@
     .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
 
     @media (prefers-reduced-motion: reduce) {
-      .brilhos, .bar button { animation: none !important }
+      .brilhos, .bar button, .logo { animation: none !important }
       .reveal { opacity: 1; transform: none }
     }
   </style>
@@ -149,7 +152,7 @@
   <div class="brilhos" id="brilhos" aria-hidden="true"></div>
   <main>
     <header>
-      <img class="logo" id="logo" src="logo.png" alt="Eliane Falavena Doces">
+      <img class="logo" id="logo" src="logo_EF_doces_sem_fundo.png" alt="Eliane Falavena Doces">
       <h1 class="titulo">Eliane Falavena Doces</h1>
       <p class="tag">🍰 Bolos gelados e fatias artesanais</p>
       <div class="divisor"></div>
