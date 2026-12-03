@@ -167,6 +167,10 @@
     <p class="cat-nota">P: 4 a 5 pessoas • G: 10 a 12 pessoas 🥄</p>
     <div id="travessas"></div>
 
+    <div class="cat-wrap"><div class="cat">Guirlandas de Brownie</div></div>
+    <p class="cat-nota">P: 10 pessoas • M: 20 pessoas • G: até 40 pessoas 🎄</p>
+    <div id="guirlandas"></div>
+
     <div class="cat-wrap"><div class="cat">Cake Box</div></div>
     <p class="cat-nota">Bolos no pote • peso aproximado ✨</p>
     <div id="cakebox"></div>
@@ -314,8 +318,49 @@
       });
     }
 
+    function renderTamanhos(id, cat, list) {
+      var box = document.getElementById(id);
+      if (!box || !list) return;
+      list.forEach(function (it, i) {
+        var n = it[0], sub = it[1] || "", tamanhos = it[2] || [];
+        var card = document.createElement("div"); card.className = "item pontilhado reveal";
+        var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
+        card.appendChild(nm);
+        if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; card.appendChild(d); }
+        var pg = document.createElement("div"); pg.className = "pg";
+        tamanhos.forEach(function (op) {
+          var tam = op[0], rotTxt = op[1], preco = op[2];
+          var key = keyOf(cat, i, tam);
+          var linha = document.createElement("div"); linha.className = "linha";
+          var rot = document.createElement("div"); rot.className = "rot"; rot.innerHTML = tam + " <small>" + rotTxt + "</small>";
+          if (!preco) {
+            var vlr0 = document.createElement("div"); vlr0.className = "vlr combinar"; vlr0.textContent = "a combinar 💬";
+            linha.append(rot, vlr0);
+            pg.appendChild(linha);
+            return;
+          }
+          var vlr = document.createElement("div"); vlr.className = "vlr"; vlr.textContent = fmt(preco);
+          var q = document.createElement("div"); q.className = "q";
+          var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
+          var out = document.createElement("output"); out.hidden = true;
+          var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+          (function () {
+            function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
+            plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n + " (" + tam + ")", sub: rotTxt, preco: preco, n: 0 }; qty[key].n++; upd(); };
+            minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
+          })();
+          q.append(minus, out, plus);
+          linha.append(rot, vlr, q);
+          pg.appendChild(linha);
+        });
+        card.appendChild(pg);
+        box.appendChild(card);
+      });
+    }
+
     renderSimples("tortas", "tortas", dataNatal.tortas);
     renderPotes("travessas", "travessas", dataNatal.travessas);
+    renderTamanhos("guirlandas", "guirlandas", dataNatal.guirlandas);
     renderSimples("cakebox", "cakebox", dataNatal.cakebox);
 
     (function () {
