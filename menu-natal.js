@@ -4,9 +4,9 @@ var dataNatal = {
     ["Torta Holandesa", "25cm", 200],
     ["Torta Ninho com Nutella", "25cm", 210],
     ["Torta Ninho com Frutas Vermelhas", "25cm", 210],
-    ["Torta Maracujá com Chocolate", "25cm", 0],
+    ["Torta Maracujá com Chocolate", "25cm • aprox. 2,700kg", 230],
     ["Torta Pistache com Frutas Vermelhas", "25cm", 260],
-    ["Torta Pink Lemonade", "25cm", 0, "Captura de tela 2026-12-03 190314.png"]
+    ["Torta Pink Lemonade", "25cm • aprox. 2,700kg", 230, "Captura de tela 2026-12-03 190314.png"]
   ],
   travessas: [
     ["Maracujá com Chocolate", "", 90, 170],
