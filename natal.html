@@ -84,6 +84,7 @@
     .item .preco-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap }
     .item .preco { color: var(--verde); font-weight: 800; font-size: 17px }
     .item .preco small { color: var(--muted); font-weight: 600; font-size: 12px }
+    .combinar { color: var(--vinho2); font-weight: 800; font-size: 15px }
 
     .q { display: flex; align-items: center; gap: 8px; flex: none }
     .q button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--line); color: var(--vinho); font: 700 19px/1 inherit; cursor: pointer }
@@ -95,6 +96,7 @@
     .pg .linha .rot { font-weight: 700; color: var(--vinho); font-size: 14px }
     .pg .linha .rot small { display: block; color: var(--muted); font-weight: 600; font-size: 11px }
     .pg .linha .vlr { color: var(--verde); font-weight: 800; font-size: 15px; margin-left: auto; margin-right: 6px }
+    .pg .linha .vlr.combinar { color: var(--vinho2) }
 
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease }
     .reveal.show { opacity: 1; transform: none }
@@ -161,9 +163,9 @@
     <p class="cat-nota">Fatias • aprox. 25cm 🍰</p>
     <div id="tortas"></div>
 
-    <div class="cat-wrap"><div class="cat">Potes &amp; Travessas</div></div>
+    <div class="cat-wrap"><div class="cat">Travessas</div></div>
     <p class="cat-nota">P: 4 a 5 pessoas • G: 10 a 12 pessoas 🥄</p>
-    <div id="potes"></div>
+    <div id="travessas"></div>
 
     <div class="cat-wrap"><div class="cat">Cake Box</div></div>
     <p class="cat-nota">Bolos no pote • peso aproximado ✨</p>
@@ -249,6 +251,13 @@
         card.appendChild(nm);
         if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; card.appendChild(d); }
         var linha = document.createElement("div"); linha.className = "preco-linha";
+        if (!preco) {
+          var c = document.createElement("div"); c.className = "combinar"; c.textContent = "a combinar 💬";
+          linha.appendChild(c);
+          card.appendChild(linha);
+          box.appendChild(card);
+          return;
+        }
         var p = document.createElement("div"); p.className = "preco"; p.textContent = fmt(preco);
         linha.appendChild(p);
         var q = document.createElement("div"); q.className = "q";
@@ -280,6 +289,12 @@
           var key = keyOf(cat, i, tam);
           var linha = document.createElement("div"); linha.className = "linha";
           var rot = document.createElement("div"); rot.className = "rot"; rot.innerHTML = tam + " <small>" + rotTxt + "</small>";
+          if (!preco) {
+            var vlr0 = document.createElement("div"); vlr0.className = "vlr combinar"; vlr0.textContent = "a combinar 💬";
+            linha.append(rot, vlr0);
+            pg.appendChild(linha);
+            return;
+          }
           var vlr = document.createElement("div"); vlr.className = "vlr"; vlr.textContent = fmt(preco);
           var q = document.createElement("div"); q.className = "q";
           var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
@@ -300,7 +315,7 @@
     }
 
     renderSimples("tortas", "tortas", dataNatal.tortas);
-    renderPotes("potes", "potes", dataNatal.potes);
+    renderPotes("travessas", "travessas", dataNatal.travessas);
     renderSimples("cakebox", "cakebox", dataNatal.cakebox);
 
     (function () {
