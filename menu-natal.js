@@ -9,7 +9,7 @@ var dataNatal = {
     ["Torta Pink Lemonade", "25cm • aprox. 2,700kg", 230, "Captura de tela 2026-12-03 190314.png"]
   ],
   travessas: [
-    ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau junto com uma camada de recheio de maracujá e finalizado com geleia artesanal de maracujá. • Aprox. 1,800kg", 90, 170],
+    ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau junto com uma camada de recheio de maracujá e finalizado com geleia artesanal de maracujá. • Aprox. 1,800kg", 90, 170, "Captura de tela 2026-12-03 201739.png"],
     ["Bombom de Uva", "Camada de creme de ninho, uvas verdes sem sementes com outra camada de ninho. Ganache meio amargo finalizado com raspas de chocolate. • Aprox. 1,700kg", 75, 140],
     ["Ninho com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, camada de geleia artesanal de morango. Finalizado com creme de ninho e granulado branco. • Aprox. 1,800kg", 85, 140],
     ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160],
