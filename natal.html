@@ -79,6 +79,7 @@
 
     .item { background: var(--card); color: var(--ink); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 5px 16px rgba(0,0,0,.3); position: relative }
     .item.pontilhado { border: 2px dashed #e2bfa0 }
+    .item .foto { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; border: 1px solid var(--line) }
     .item .nome { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 20px; color: var(--vinho); line-height: 1.1 }
     .item .desc { color: var(--muted); font-size: 12.5px; margin-top: 4px }
     .item .preco-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap }
@@ -322,8 +323,9 @@
       var box = document.getElementById(id);
       if (!box || !list) return;
       list.forEach(function (it, i) {
-        var n = it[0], sub = it[1] || "", tamanhos = it[2] || [];
+        var n = it[0], sub = it[1] || "", tamanhos = it[2] || [], foto = it[3] || "";
         var card = document.createElement("div"); card.className = "item pontilhado reveal";
+        if (foto) { var img = document.createElement("img"); img.className = "foto"; img.src = encodeURI(foto); img.alt = n; img.loading = "lazy"; card.appendChild(img); }
         var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
         card.appendChild(nm);
         if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; card.appendChild(d); }
