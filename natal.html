@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cardápio de Natal — Eliane Falavena Doces</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #5c0d16;
+      --card: #fffaf4;
+      --ink: #4a0e14;
+      --muted: #9c6b70;
+      --vinho: #8f1420;
+      --vinho2: #b5121b;
+      --gold: #e3c06a;
+      --verde: #2e7d52;
+      --line: #f0dccb;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      color: #fff;
+      font-family: 'Jost', system-ui, sans-serif;
+      font-weight: 500;
+      line-height: 1.5;
+      padding-bottom: 96px;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 2px, transparent 2px 22px),
+        radial-gradient(130% 70% at 50% 0%, #7a1019 0%, #5c0d16 55%, #420910 100%);
+      background-attachment: fixed;
+    }
+
+    .neve { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
+    .neve span {
+      position: absolute; top: -30px; color: #ffe9c7; opacity: 0;
+      animation: cair linear infinite; user-select: none; font-size: 16px;
+      text-shadow: 0 0 8px rgba(255,220,150,.6);
+    }
+    @keyframes cair {
+      0% { transform: translateY(-30px) rotate(0); opacity: 0 }
+      10% { opacity: .9 }
+      90% { opacity: .9 }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0 }
+    }
+
+    main { max-width: 620px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 1 }
+
+    header { text-align: center; padding: 30px 0 6px }
+    .topo-emoji { font-size: 24px; letter-spacing: 4px }
+    .bolinha {
+      width: 230px; max-width: 74%; margin: 10px auto 4px; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(130% 130% at 30% 20%, #a6192b 0%, #7a1019 60%, #5c0d16 100%);
+      border: 3px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 4px 20px rgba(255,255,255,.12); position: relative;
+      animation: balanca 4s ease-in-out infinite;
+    }
+    .bolinha::before { content: ""; position: absolute; top: -14px; width: 16px; height: 16px; border-radius: 4px; background: var(--gold); box-shadow: 0 -8px 0 -2px var(--gold) }
+    @keyframes balanca { 0%,100% { transform: rotate(-2deg) } 50% { transform: rotate(2deg) } }
+    .bolinha .mini { font-size: 20px; color: var(--gold) }
+    .bolinha .tit { font-family: 'Great Vibes', cursive; font-size: 48px; line-height: .9; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.4) }
+    .bolinha .de { font-family: 'Cormorant Garamond', serif; font-size: 23px; letter-spacing: 6px; color: #fff; text-transform: uppercase; margin-top: 2px }
+    .marca { font-family: 'Great Vibes', cursive; font-size: 30px; color: var(--gold); margin: 10px 0 0 }
+    .aviso {
+      display: inline-block; margin: 14px auto 0; background: rgba(227,192,106,.16); border: 1px solid var(--gold);
+      color: #f6e4bb; font-weight: 700; font-size: 13px; padding: 9px 18px; border-radius: 999px;
+    }
+
+    .cat-wrap { text-align: center; margin: 32px 0 4px }
+    .cat { font-family: 'Great Vibes', cursive; font-size: 40px; color: var(--gold); line-height: 1 }
+    .cat-nota { color: #f0cfb4; font-size: 13px; font-weight: 500; margin: 2px 0 16px; text-align: center }
+
+    .item { background: var(--card); color: var(--ink); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 5px 16px rgba(0,0,0,.3); position: relative }
+    .item.pontilhado { border: 2px dashed #e2bfa0 }
+    .item .nome { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 20px; color: var(--vinho); line-height: 1.1 }
+    .item .desc { color: var(--muted); font-size: 12.5px; margin-top: 4px }
+    .item .preco-linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap }
+    .item .preco { color: var(--verde); font-weight: 800; font-size: 17px }
+    .item .preco small { color: var(--muted); font-weight: 600; font-size: 12px }
+
+    .q { display: flex; align-items: center; gap: 8px; flex: none }
+    .q button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--line); color: var(--vinho); font: 700 19px/1 inherit; cursor: pointer }
+    .q button.add { background: var(--vinho); color: #fff }
+    .q output { min-width: 16px; text-align: center; font-weight: 700; color: var(--vinho) }
+
+    .pg { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 6px }
+    .pg .linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fbeede; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px }
+    .pg .linha .rot { font-weight: 700; color: var(--vinho); font-size: 14px }
+    .pg .linha .rot small { display: block; color: var(--muted); font-weight: 600; font-size: 11px }
+    .pg .linha .vlr { color: var(--verde); font-weight: 800; font-size: 15px; margin-left: auto; margin-right: 6px }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease }
+    .reveal.show { opacity: 1; transform: none }
+
+    .info-box { background: var(--card); color: var(--ink); border: 2px solid var(--gold); border-radius: 16px; padding: 22px; margin-top: 24px }
+    .info-box h3 { font-family: 'Great Vibes', cursive; font-size: 34px; color: var(--vinho); margin: 0 0 12px; text-align: center }
+    .info-box p { margin: 10px 0; font-size: 14px; color: #5a3030 }
+    .info-box p b { color: var(--vinho) }
+    .boas { font-family: 'Great Vibes', cursive; font-size: 40px; color: var(--vinho2); text-align: center; margin: 16px 0 0; line-height: 1 }
+
+    .pagamento { background: var(--card); color: var(--ink); border-radius: 16px; padding: 18px; margin-top: 16px; text-align: center }
+    .pagamento .pag-tit { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--vinho); margin: 0 0 12px; font-weight: 700 }
+    .pagamento .pag-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
+    .pagamento .pag-opt { background: #fbeede; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 13.5px; padding: 8px 15px; border-radius: 999px }
+
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: #420910; border-top: 1px solid rgba(227,192,106,.3); display: flex; justify-content: center; z-index: 10 }
+    .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--vinho), var(--vinho2)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
+    .bar button:not(:disabled) { animation: pulsa 2s ease-in-out infinite }
+    .bar button:disabled { opacity: .5; cursor: default; animation: none }
+    @keyframes pulsa { 0%,100% { box-shadow: 0 0 0 0 rgba(227,192,106,.5) } 70% { box-shadow: 0 0 0 12px rgba(227,192,106,0) } }
+
+    .overlay { position: fixed; inset: 0; background: rgba(20,4,8,.6); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
+    .overlay.aberto { opacity: 1; pointer-events: auto }
+
+    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: #fffaf4; border-radius: 22px 22px 0 0; max-width: 620px; margin: 0 auto; max-height: 86vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(20,4,8,.4) }
+    .drawer.aberto { transform: translateY(0) }
+    .drawer-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px }
+    .drawer-topo h3 { font-family: 'Great Vibes', cursive; font-size: 30px; margin: 0; color: var(--vinho) }
+    .drawer-fechar { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--line); color: var(--vinho); font: 700 18px/1 inherit; cursor: pointer }
+    .drawer-itens { overflow-y: auto; padding: 4px 20px; flex: 1 }
+    .drawer-itens .vazio { color: var(--muted); text-align: center; padding: 30px 0 }
+    .drawer-total { padding: 8px 20px; font-weight: 700; color: var(--vinho); text-align: right; font-size: 16px }
+    .ci { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink) }
+    .ci .nome { flex: 1 }
+    .ci .nome small { display: block; color: var(--muted); font-size: 12px }
+    .drawer-dados { padding: 6px 20px 2px }
+    .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: var(--ink) }
+    .drawer-dados input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fffaf4; color: var(--ink); font: 500 15px inherit; padding: 11px }
+    .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line) }
+    .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
+
+    @media (prefers-reduced-motion: reduce) {
+      .neve, .bar button, .bolinha { animation: none !important }
+      .reveal { opacity: 1; transform: none }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="neve" id="neve" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div class="topo-emoji">🎄 ❄️ 🎁</div>
+      <div class="bolinha">
+        <div class="mini">✦ ❅ ✦</div>
+        <div class="tit">Cardápio</div>
+        <div class="de">de Natal</div>
+      </div>
+      <div class="marca">Eliane Falavena Doces</div>
+      <div class="aviso">🎄 Encomendas até 20/12 • vagas limitadas!</div>
+    </header>
+
+    <div class="cat-wrap"><div class="cat">Tortas</div></div>
+    <p class="cat-nota">Fatias • aprox. 25cm 🍰</p>
+    <div id="tortas"></div>
+
+    <div class="cat-wrap"><div class="cat">Potes &amp; Travessas</div></div>
+    <p class="cat-nota">P: 4 a 5 pessoas • G: 10 a 12 pessoas 🥄</p>
+    <div id="potes"></div>
+
+    <div class="cat-wrap"><div class="cat">Cake Box</div></div>
+    <p class="cat-nota">Bolos no pote • peso aproximado ✨</p>
+    <div id="cakebox"></div>
+
+    <div class="pagamento">
+      <p class="pag-tit">💳 Formas de Pagamento</p>
+      <div class="pag-opts">
+        <span class="pag-opt">📲 Pix</span>
+        <span class="pag-opt">💵 Dinheiro</span>
+        <span class="pag-opt">💳 Cartão</span>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <h3>Informações</h3>
+      <p>🎄 Faça sua reserva com antecedência, estamos com <b>vagas limitadas</b>.</p>
+      <p>📅 Encomendas até <b>20/12</b> pelo WhatsApp.</p>
+      <p>💰 Reserva mediante <b>50% do valor</b> e os outros <b>50% no ato da entrega</b>.</p>
+      <p>🚚 Entregas e retiradas <b>24/12 até 13:00</b> (consultar valor da taxa para entrega).</p>
+      <p>📍 Endereço de retirada: <b>Rua Bandeirantes, 92 — Ap 42, Bl 02 — Vila Conceição, Diadema</b>.</p>
+      <div class="boas">Boas Festas ♡</div>
+    </div>
+  </main>
+
+  <div class="bar"><button id="send" disabled>Escolha seus itens</button></div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Resumo do pedido">
+    <div class="drawer-topo">
+      <h3>Seu pedido 🎄</h3>
+      <button class="drawer-fechar" id="fechar" aria-label="Fechar">✕</button>
+    </div>
+    <div class="drawer-itens" id="carrinho-itens"></div>
+    <div class="drawer-total" id="drawer-total"></div>
+    <div class="drawer-dados">
+      <label for="c-nome">Seu nome</label>
+      <input id="c-nome" type="text" placeholder="Nome completo">
+      <label for="c-tel">Telefone / WhatsApp</label>
+      <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
+      <label for="c-entrega">Entrega ou retirada?</label>
+      <input id="c-entrega" type="text" placeholder="Ex: retirada 24/12 ou entrega (endereço)">
+      <label for="c-obs">Observações (opcional)</label>
+      <input id="c-obs" type="text" placeholder="Ex: recado, ponto de referência...">
+    </div>
+    <div class="drawer-rodape">
+      <button class="btn" id="finalizar">Enviar pedido no WhatsApp</button>
+    </div>
+  </aside>
+
+  <script src="menu-natal.js"></script>
+  <script>
+    var WHATS = "5511992524714";
+    var qty = {};
+
+    function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
+
+    (function () {
+      var box = document.getElementById("neve");
+      if (!box) return;
+      var emojis = ["❄️", "❄️", "✦", "🎄", "⭐", "🎁"];
+      for (var i = 0; i < 26; i++) {
+        var s = document.createElement("span");
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.fontSize = (12 + Math.random() * 14) + "px";
+        s.style.animationDuration = (7 + Math.random() * 8) + "s";
+        s.style.animationDelay = (Math.random() * 9) + "s";
+        box.appendChild(s);
+      }
+    })();
+
+    function keyOf(cat, i, tam) { return cat + "#" + i + (tam ? "#" + tam : ""); }
+
+    function renderSimples(id, cat, list) {
+      var box = document.getElementById(id);
+      if (!box || !list) return;
+      list.forEach(function (it, i) {
+        var n = it[0], sub = it[1] || "", preco = it[2];
+        var key = keyOf(cat, i);
+        var card = document.createElement("div"); card.className = "item pontilhado reveal";
+        var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
+        card.appendChild(nm);
+        if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; card.appendChild(d); }
+        var linha = document.createElement("div"); linha.className = "preco-linha";
+        var p = document.createElement("div"); p.className = "preco"; p.textContent = fmt(preco);
+        linha.appendChild(p);
+        var q = document.createElement("div"); q.className = "q";
+        var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
+        var out = document.createElement("output"); out.hidden = true;
+        var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+        function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
+        plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n, sub: "", preco: preco, n: 0 }; qty[key].n++; upd(); };
+        minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
+        q.append(minus, out, plus);
+        linha.appendChild(q);
+        card.appendChild(linha);
+        box.appendChild(card);
+      });
+    }
+
+    function renderPotes(id, cat, list) {
+      var box = document.getElementById(id);
+      if (!box || !list) return;
+      list.forEach(function (it, i) {
+        var n = it[0], sub = it[1] || "", pP = it[2], pG = it[3];
+        var card = document.createElement("div"); card.className = "item pontilhado reveal";
+        var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
+        card.appendChild(nm);
+        if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; card.appendChild(d); }
+        var pg = document.createElement("div"); pg.className = "pg";
+        [["P", "4 a 5 pessoas", pP], ["G", "10 a 12 pessoas", pG]].forEach(function (op) {
+          var tam = op[0], rotTxt = op[1], preco = op[2];
+          var key = keyOf(cat, i, tam);
+          var linha = document.createElement("div"); linha.className = "linha";
+          var rot = document.createElement("div"); rot.className = "rot"; rot.innerHTML = tam + " <small>" + rotTxt + "</small>";
+          var vlr = document.createElement("div"); vlr.className = "vlr"; vlr.textContent = fmt(preco);
+          var q = document.createElement("div"); q.className = "q";
+          var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
+          var out = document.createElement("output"); out.hidden = true;
+          var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+          (function () {
+            function upd() { var c = qty[key] ? qty[key].n : 0; minus.hidden = out.hidden = !c; out.textContent = c; sync(); }
+            plus.onclick = function () { if (!qty[key]) qty[key] = { nome: n + " (" + tam + ")", sub: rotTxt, preco: preco, n: 0 }; qty[key].n++; upd(); };
+            minus.onclick = function () { if (qty[key]) { qty[key].n--; if (qty[key].n <= 0) delete qty[key]; } upd(); };
+          })();
+          q.append(minus, out, plus);
+          linha.append(rot, vlr, q);
+          pg.appendChild(linha);
+        });
+        card.appendChild(pg);
+        box.appendChild(card);
+      });
+    }
+
+    renderSimples("tortas", "tortas", dataNatal.tortas);
+    renderPotes("potes", "potes", dataNatal.potes);
+    renderSimples("cakebox", "cakebox", dataNatal.cakebox);
+
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("show"); }); return; }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("show"); obs.unobserve(en.target); } });
+      }, { threshold: .1 });
+      els.forEach(function (e) { obs.observe(e); });
+    })();
+
+    function totalItens() { var t = 0; for (var k in qty) t += qty[k].n; return t; }
+    function totalValor() { var v = 0; for (var k in qty) v += qty[k].n * qty[k].preco; return v; }
+
+    function sync() {
+      var t = totalItens();
+      var b = document.getElementById("send");
+      b.disabled = !t;
+      b.textContent = t ? "Ver pedido (" + t + (t > 1 ? " itens" : " item") + ")" : "Escolha seus itens";
+      if (document.getElementById("drawer").classList.contains("aberto")) renderCarrinho();
+    }
+
+    function renderCarrinho() {
+      var box = document.getElementById("carrinho-itens");
+      box.innerHTML = "";
+      var keys = []; for (var k in qty) if (qty[k].n) keys.push(k);
+      var dados = document.querySelector(".drawer-dados");
+      var totalEl = document.getElementById("drawer-total");
+      if (!keys.length) {
+        var v = document.createElement("p"); v.className = "vazio";
+        v.textContent = "Seu pedido está vazio.";
+        box.appendChild(v);
+        document.getElementById("finalizar").disabled = true;
+        totalEl.textContent = "";
+        if (dados) dados.style.display = "none";
+        return;
+      }
+      if (dados) dados.style.display = "";
+      document.getElementById("finalizar").disabled = false;
+      keys.forEach(function (key) {
+        var it = qty[key];
+        var row = document.createElement("div"); row.className = "ci";
+        var nome = document.createElement("span"); nome.className = "nome";
+        nome.innerHTML = it.nome + (it.sub ? " <small>" + it.sub + "</small>" : "");
+        var q = document.createElement("div"); q.className = "q";
+        var minus = document.createElement("button"); minus.textContent = "−";
+        var out = document.createElement("output"); out.textContent = it.n;
+        var plus = document.createElement("button"); plus.textContent = "+"; plus.className = "add";
+        minus.onclick = function () { it.n--; if (it.n <= 0) delete qty[key]; sync(); };
+        plus.onclick = function () { it.n++; sync(); };
+        q.append(minus, out, plus);
+        row.append(nome, q);
+        box.appendChild(row);
+      });
+      var t = totalItens();
+      totalEl.textContent = "Total: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
+    }
+
+    function abrirCarrinho() { renderCarrinho(); document.getElementById("overlay").classList.add("aberto"); document.getElementById("drawer").classList.add("aberto"); }
+    function fecharCarrinho() { document.getElementById("overlay").classList.remove("aberto"); document.getElementById("drawer").classList.remove("aberto"); }
+
+    document.getElementById("send").onclick = abrirCarrinho;
+    document.getElementById("fechar").onclick = fecharCarrinho;
+    document.getElementById("overlay").onclick = fecharCarrinho;
+
+    function val(id) { var e = document.getElementById(id); return e && e.value ? e.value.trim() : ""; }
+    document.getElementById("finalizar").onclick = function () {
+      if (!totalItens()) return;
+      var lines = [];
+      for (var k in qty) {
+        if (!qty[k].n) continue;
+        var it = qty[k];
+        lines.push("• " + it.n + "x " + it.nome + " — " + fmt(it.n * it.preco));
+      }
+      var nome = val("c-nome"), tel = val("c-tel"), entrega = val("c-entrega"), obs = val("c-obs");
+      var t = totalItens();
+      var msg = "Olá! Gostaria de encomendar no Cardápio de Natal da Eliane Falavena 🎄:\n" + lines.join("\n");
+      msg += "\n\nTotal: " + t + " iten" + (t > 1 ? "s" : "") + " = " + fmt(totalValor());
+      if (nome) msg += "\nNome: " + nome;
+      if (tel) msg += "\nTelefone: " + tel;
+      if (entrega) msg += "\nEntrega/retirada: " + entrega;
+      if (obs) msg += "\nObservações: " + obs;
+      msg += "\n\n🎄 Encomendas até 20/12 • reserva com 50% do valor.";
+      window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
+    };
+  </script>
+</body>
+
+</html>
