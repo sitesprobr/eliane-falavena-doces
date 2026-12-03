@@ -11,8 +11,7 @@ var dataNatal = {
     ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau com recheio de maracujá e geleia artesanal de maracujá • aprox. 1,800kg", 90, 170],
     ["Creme de Chocolate Branco com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, geleia artesanal de morango, creme de ninho e granulado branco • aprox. 1,800kg", 85, 160],
     ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate • aprox. 1,500kg", 85, 160],
-    ["Uva Verde com Ninho", "Creme de ninho, uvas verdes sem sementes, ganache meio amargo e raspas de chocolate • aprox. 1,700kg", 75, 140],
-    ["Afogadinho de Brownie", "Creme de chocolate, mousse de ninho, brownie e mousse de ninho, finalizado com brownie e Nutella • aprox. 1,500kg", 80, 150]
+    ["Uva Verde com Ninho", "Creme de ninho, uvas verdes sem sementes, ganache meio amargo e raspas de chocolate • aprox. 1,700kg", 75, 140]
   ],
   cakebox: [
     ["Cake Box Pêssego", "Aprox. 1,700kg", 150],
