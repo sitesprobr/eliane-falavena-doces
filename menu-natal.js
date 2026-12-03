@@ -17,7 +17,7 @@ var dataNatal = {
     ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate", 85, 160]
   ],
   guirlandas: [
-    ["Guirlanda de Brownie", "", [["P", "serve 10 pessoas", 50], ["M", "serve 20 pessoas", 70], ["G", "serve até 40 pessoas", 90]]]
+    ["Guirlanda de Brownie", "", [["P", "serve 10 pessoas", 50], ["M", "serve 20 pessoas", 70], ["G", "serve até 40 pessoas", 90]], "Captura de tela 2026-12-03 190240.png"]
   ],
   cakebox: [
     ["Cake Box Pêssego", "Aprox. 1,700kg", 150],
