@@ -1,17 +1,20 @@
 var dataNatal = {
   tortas: [
-    ["Torta de Limão", "Aprox. 2,100kg • 25cm", 150],
-    ["Torta Holandesa", "Aprox. 1,700kg • 25cm", 200],
-    ["Torta Ninho com Nutella", "Aprox. 2,400kg • 25cm", 210],
-    ["Torta Ninho com Frutas Vermelhas", "Aprox. 2,400kg • 25cm", 210],
-    ["Torta de Maracujá", "Aprox. 2,400kg • 25cm", 230],
-    ["Torta Pistache com Frutas Vermelhas", "Aprox. 2,000kg • 25cm", 260]
+    ["Torta de Limão", "25cm", 150],
+    ["Torta Holandesa", "25cm", 200],
+    ["Torta Ninho com Nutella", "25cm", 210],
+    ["Torta Ninho com Frutas Vermelhas", "25cm", 210],
+    ["Torta Maracujá com Chocolate", "25cm", 0],
+    ["Torta Pistache com Frutas Vermelhas", "25cm", 260],
+    ["Torta Pink Lemonade", "25cm", 0]
   ],
-  potes: [
-    ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau com recheio de maracujá e geleia artesanal de maracujá • aprox. 1,800kg", 90, 170],
-    ["Creme de Chocolate Branco com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, geleia artesanal de morango, creme de ninho e granulado branco • aprox. 1,800kg", 85, 160],
-    ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate • aprox. 1,500kg", 85, 160],
-    ["Uva Verde com Ninho", "Creme de ninho, uvas verdes sem sementes, ganache meio amargo e raspas de chocolate • aprox. 1,700kg", 75, 140]
+  travessas: [
+    ["Maracujá com Chocolate", "", 90, 170],
+    ["Bombom de Uva", "", 0, 0],
+    ["Ninho com Morango", "", 0, 0],
+    ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160],
+    ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150],
+    ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate", 85, 160]
   ],
   cakebox: [
     ["Cake Box Pêssego", "Aprox. 1,700kg", 150],
