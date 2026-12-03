@@ -5,13 +5,10 @@ var dataNatal = {
     ["Torta Ninho com Nutella", "Aprox. 2,400kg • 25cm", 210],
     ["Torta Ninho com Frutas Vermelhas", "Aprox. 2,400kg • 25cm", 210],
     ["Torta de Maracujá", "Aprox. 2,400kg • 25cm", 230],
-    ["Torta Pistache com Frutas Vermelhas", "Aprox. 2,000kg • 25cm", 260],
-    ["Torta Doce de Leite com Crocante", "Aprox. 2,200kg • 25cm", 210],
-    ["Torta Rafaello", "Aprox. 2,100kg • 25cm", 240]
+    ["Torta Pistache com Frutas Vermelhas", "Aprox. 2,000kg • 25cm", 260]
   ],
   potes: [
     ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau com recheio de maracujá e geleia artesanal de maracujá • aprox. 1,800kg", 90, 170],
-    ["Tentação de Morango", "Brownie, recheio de ninho, geleia artesanal de morango, mousse de chocolate, creme e raspas de chocolate • aprox. 1,600kg", 85, 160],
     ["Creme de Chocolate Branco com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, geleia artesanal de morango, creme de ninho e granulado branco • aprox. 1,800kg", 85, 160],
     ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate • aprox. 1,500kg", 85, 160],
     ["Uva Verde com Ninho", "Creme de ninho, uvas verdes sem sementes, ganache meio amargo e raspas de chocolate • aprox. 1,700kg", 75, 140],
