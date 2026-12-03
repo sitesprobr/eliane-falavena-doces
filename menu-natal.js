@@ -11,10 +11,10 @@ var dataNatal = {
   travessas: [
     ["Maracujá com Chocolate", "", 90, 170],
     ["Bombom de Uva", "Aprox. 1,200kg", 75, 140],
-    ["Ninho com Morango", "Aprox. 1,800kg", 85, 140],
+    ["Ninho com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, camada de geleia artesanal de morango. Finalizado com creme de ninho e granulado branco. • Aprox. 1,800kg", 85, 140],
     ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160],
     ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150, "Captura de tela 2026-12-03 192535.png"],
-    ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate", 85, 160]
+    ["Choco Brownie", "Camada de brownie, generosa camada de mousse de chocolate, junto com creme de chocolate 50% cacau. Finalizado com mais brownie e creme de chocolate. • Aprox. 1,500kg", 85, 160]
   ],
   guirlandas: [
     ["Guirlanda de Brownie", "", [["P", "serve 10 pessoas", 50], ["M", "serve 20 pessoas", 70], ["G", "serve até 40 pessoas", 90]], "Captura de tela 2026-12-03 190240.png"]
