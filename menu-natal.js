@@ -3,7 +3,7 @@ var dataNatal = {
     ["Torta de Limão", "25cm • aprox. 2,100kg", 150, "Captura de tela 2026-12-03 204413.png"],
     ["Torta Holandesa", "25cm • aprox. 1,700kg", 200, "Captura de tela 2026-12-03 204417.png"],
     ["Torta Ninho com Nutella", "25cm • aprox. 2,400kg", 210, "Captura de tela 2026-12-03 204458.png"],
-    ["Torta Ninho com Frutas Vermelhas", "25cm • aprox. 2,400kg", 210],
+    ["Torta Ninho com Frutas Vermelhas", "25cm • aprox. 2,400kg", 210, "Captura de tela 2026-12-03 204429.png"],
     ["Torta Maracujá com Chocolate", "25cm • aprox. 2,400kg", 230],
     ["Torta Pistache com Frutas Vermelhas", "25cm • aprox. 2,000kg", 260],
     ["Torta Pink Lemonade", "25cm • aprox. 2,700kg", 230, "Captura de tela 2026-12-03 190314.png"]
