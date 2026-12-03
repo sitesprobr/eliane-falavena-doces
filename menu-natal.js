@@ -16,6 +16,9 @@ var dataNatal = {
     ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150],
     ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate", 85, 160]
   ],
+  guirlandas: [
+    ["Guirlanda de Brownie", "", [["P", "serve 10 pessoas", 50], ["M", "serve 20 pessoas", 70], ["G", "serve até 40 pessoas", 90]]]
+  ],
   cakebox: [
     ["Cake Box Pêssego", "Aprox. 1,700kg", 150],
     ["Cake Box Pistache", "Aprox. 1,700kg", 175],
