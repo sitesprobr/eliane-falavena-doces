@@ -13,7 +13,7 @@ var dataNatal = {
     ["Bombom de Uva", "", 0, 0],
     ["Ninho com Morango", "", 0, 0],
     ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160],
-    ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150],
+    ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150, "Captura de tela 2026-12-03 192535.png"],
     ["Choco Brownie", "Camada de brownie, mousse de chocolate, creme de chocolate 50% cacau, finalizado com brownie e creme de chocolate", 85, 160]
   ],
   guirlandas: [
