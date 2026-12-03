@@ -284,8 +284,9 @@
       var box = document.getElementById(id);
       if (!box || !list) return;
       list.forEach(function (it, i) {
-        var n = it[0], sub = it[1] || "", pP = it[2], pG = it[3];
+        var n = it[0], sub = it[1] || "", pP = it[2], pG = it[3], foto = it[4] || "";
         var card = document.createElement("div"); card.className = "item pontilhado reveal";
+        if (foto) { var img = document.createElement("img"); img.className = "foto"; img.src = encodeURI(foto); img.alt = n; img.loading = "lazy"; card.appendChild(img); }
         var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
         card.appendChild(nm);
         if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; card.appendChild(d); }
