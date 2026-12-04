@@ -20,7 +20,7 @@ var dataNatal = {
     ["Guirlanda de Brownie", "", [["P", "serve 10 pessoas", 50], ["M", "serve 20 pessoas", 70], ["G", "serve até 40 pessoas", 90]], "Captura de tela 2026-12-03 190240.png"]
   ],
   cakebox: [
-    ["Cake Box Olho de Sogra", "Aprox. 1,700kg", 150],
+    ["Cake Box Olho de Sogra", "Aprox. 1,700kg", 150, "Captura de tela 2026-12-03 214102.png"],
     ["Cake Box Abacaxi com Coco e Doce de Leite", "Aprox. 1,700kg", 150, "Captura de tela 2026-12-03 214052.png"]
   ]
 };
