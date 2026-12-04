@@ -13,7 +13,7 @@ var dataNatal = {
     ["Bombom de Uva", "Camada de creme de ninho, uvas verdes sem sementes com outra camada de ninho. Ganache meio amargo finalizado com raspas de chocolate. • Aprox. 1,700kg", 75, 140, "WhatsApp Image 2026-12-04 at 8.38.00 AM (1).jpeg"],
     ["Ninho com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, camada de geleia artesanal de morango. Finalizado com creme de ninho e granulado branco. • Aprox. 1,800kg", 85, 140, "WhatsApp Image 2026-12-04 at 8.37.59 AM.jpeg"],
     ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160, "WhatsApp Image 2026-12-04 at 8.37.59 AM (1).jpeg"],
-    ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150, "Captura de tela 2026-12-03 225926.png"]
+    ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150, "WhatsApp Image 2026-12-04 at 8.38.00 AM.jpeg"]
   ],
   guirlandas: [
     ["Guirlanda de Brownie", "", [["P", "serve 10 pessoas", 50], ["M", "serve 20 pessoas", 70], ["G", "serve até 40 pessoas", 90]], "Captura de tela 2026-12-03 190240.png"]
