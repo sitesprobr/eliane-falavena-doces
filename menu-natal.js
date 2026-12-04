@@ -12,7 +12,7 @@ var dataNatal = {
     ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau junto com uma camada de recheio de maracujá e finalizado com geleia artesanal de maracujá. • Aprox. 1,800kg", 90, 170, "Captura de tela 2026-12-03 225940.png"],
     ["Bombom de Uva", "Camada de creme de ninho, uvas verdes sem sementes com outra camada de ninho. Ganache meio amargo finalizado com raspas de chocolate. • Aprox. 1,700kg", 75, 140, "Captura de tela 2026-12-03 222757.png"],
     ["Ninho com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, camada de geleia artesanal de morango. Finalizado com creme de ninho e granulado branco. • Aprox. 1,800kg", 85, 140, "Captura de tela 2026-12-03 225950.png"],
-    ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160, "Captura de tela 2026-12-03 224215.png"],
+    ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160, "WhatsApp Image 2026-12-04 at 8.37.59 AM (1).jpeg"],
     ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150, "Captura de tela 2026-12-03 225926.png"]
   ],
   guirlandas: [
