@@ -21,7 +21,6 @@ var dataNatal = {
   ],
   cakebox: [
     ["Cake Box Olho de Sogra", "Aprox. 1,700kg", 150],
-    ["Cake Box Abacaxi com Coco", "Aprox. 1,700kg", 150],
-    ["Cake Box Doce de Leite", "Aprox. 1,700kg", 150]
+    ["Cake Box Abacaxi com Coco e Doce de Leite", "Aprox. 1,700kg", 150]
   ]
 };
