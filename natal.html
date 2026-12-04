@@ -112,11 +112,15 @@
     .pagamento .pag-tit { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--vinho); margin: 0 0 12px; font-weight: 700 }
     .pagamento .pag-opts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px }
     .pagamento .pag-opt { background: #fbeede; border: 1px solid var(--line); color: var(--ink); font-weight: 700; font-size: 13.5px; padding: 8px 15px; border-radius: 999px }
-    .pix-box { margin-top: 14px; background: #fbeede; border: 1px dashed var(--gold); border-radius: 14px; padding: 12px 14px }
-    .pix-box .pix-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px }
-    .pix-box .pix-chave { font-weight: 800; color: var(--vinho); font-size: 16px; word-break: break-all }
-    .pix-box .pix-copiar { margin-top: 8px; border: 0; border-radius: 999px; background: var(--vinho); color: #fff; font: 700 13.5px inherit; padding: 8px 16px; cursor: pointer }
-    .pix-box .pix-nome { font-size: 12px; color: var(--muted); margin-top: 6px }
+    .pix { background: var(--card); color: var(--ink); border: 2px solid var(--gold); border-radius: 16px; padding: 20px; margin-top: 16px; text-align: center }
+    .pix .pix-tit { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--vinho); margin: 0; font-weight: 700 }
+    .pix .pix-sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px }
+    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fbeede; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
+    .pix .pix-chave .pix-valor { font-weight: 800; color: var(--vinho); word-break: break-all; text-align: left; font-size: 15px }
+    .pix .pix-copiar { flex: none; border: 0; border-radius: 10px; background: var(--vinho); color: #fff; font: 700 13px inherit; padding: 10px 16px; cursor: pointer }
+    .pix .pix-copiar.ok { background: #2e9e4f }
+    .pix .pix-titular { color: var(--ink); font-weight: 700; font-size: 14px; margin: 4px 0 2px }
+    .pix .pix-aviso { color: var(--muted); font-size: 12.5px; margin-top: 8px }
 
     .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: #420910; border-top: 1px solid rgba(227,192,106,.3); display: flex; justify-content: center; z-index: 10 }
     .bar button { width: 100%; max-width: 584px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--vinho), var(--vinho2)); color: #fff; font: 700 17px inherit; padding: 14px; cursor: pointer }
@@ -180,18 +184,23 @@
     <p class="cat-nota">Bolos no pote • peso aproximado ✨</p>
     <div id="cakebox"></div>
 
+    <div class="pix" id="pix-box">
+      <p class="pix-tit">💳 Pagamento via Pix</p>
+      <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp ♡</p>
+      <div class="pix-chave">
+        <span class="pix-valor" id="pix-valor">11992524714</span>
+        <button class="pix-copiar" id="pix-copiar" type="button">Copiar</button>
+      </div>
+      <p class="pix-titular">Eliane Falavena Oliveira</p>
+      <p class="pix-aviso">Após o Pix, mande o comprovante no WhatsApp para confirmar seu pedido.</p>
+    </div>
+
     <div class="pagamento">
       <p class="pag-tit">💳 Formas de Pagamento</p>
       <div class="pag-opts">
         <span class="pag-opt">📲 Pix</span>
         <span class="pag-opt">💵 Dinheiro</span>
         <span class="pag-opt">💳 Cartão</span>
-      </div>
-      <div class="pix-box">
-        <div class="pix-lbl">📲 Chave Pix (telefone)</div>
-        <div class="pix-chave" id="pix-chave">11992524714</div>
-        <button class="pix-copiar" id="pix-copiar" type="button">Copiar chave Pix</button>
-        <div class="pix-nome">Eliane Falavena Doces</div>
       </div>
     </div>
 
@@ -465,8 +474,8 @@
       var btn = document.getElementById("pix-copiar");
       if (!btn) return;
       btn.onclick = function () {
-        var chave = document.getElementById("pix-chave").textContent.trim();
-        function ok() { btn.textContent = "✓ Copiado!"; setTimeout(function () { btn.textContent = "Copiar chave Pix"; }, 2000); }
+        var chave = document.getElementById("pix-valor").textContent.trim();
+        function ok() { btn.textContent = "✓ Copiado!"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2000); }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(chave).then(ok, function () { prompt("Copie a chave Pix:", chave); });
         } else {
