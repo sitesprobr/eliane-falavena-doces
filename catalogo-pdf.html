@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardápio de Natal (folheto) — Eliane Falavena Doces</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --card: #fffaf4;
+      --ink: #4a0e14;
+      --muted: #9c6b70;
+      --vinho: #8f1420;
+      --vinho2: #b5121b;
+      --gold: #c89b45;
+      --verde: #2e7d52;
+      --line: #ead9c6;
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: 'Jost', system-ui, sans-serif;
+      background: #6a0f18;
+    }
+
+    .folha {
+      width: 820px; max-width: 96%; margin: 18px auto; background: #fffaf4;
+      border: 8px solid var(--gold); border-radius: 14px; padding: 30px 30px 24px;
+      position: relative;
+    }
+
+    .topo { text-align: center; border-bottom: 2px dashed var(--line); padding-bottom: 14px; margin-bottom: 18px }
+    .topo .emoji { font-size: 22px; letter-spacing: 6px }
+    .topo .tit { font-family: 'Great Vibes', cursive; font-size: 54px; color: var(--vinho); line-height: .9; margin: 6px 0 0 }
+    .topo .marca { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); margin-top: 6px }
+    .topo .aviso { display: inline-block; margin-top: 10px; background: #fbeede; border: 1px solid var(--gold); color: var(--vinho); font-weight: 700; font-size: 12.5px; padding: 6px 14px; border-radius: 999px }
+
+    .cat { font-family: 'Great Vibes', cursive; font-size: 36px; color: var(--vinho); text-align: center; margin: 22px 0 2px }
+    .cat-nota { color: var(--muted); font-size: 12px; text-align: center; margin: 0 0 12px }
+
+    .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
+    .grade.g2 { grid-template-columns: repeat(2, 1fr) }
+    .doce { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; break-inside: avoid }
+    .doce img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #f3e7d8 }
+    .doce .corpo { padding: 9px 10px 11px; display: flex; flex-direction: column; flex: 1 }
+    .doce .nome { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 15.5px; color: var(--vinho); line-height: 1.1 }
+    .doce .desc { color: var(--muted); font-size: 10.5px; margin-top: 3px; flex: 1 }
+    .doce .preco { color: var(--verde); font-weight: 800; font-size: 14px; margin-top: 7px }
+    .doce .preco .combinar { color: var(--vinho2) }
+    .doce .precos-pg { margin-top: 7px; font-size: 12.5px; color: var(--ink); font-weight: 700 }
+    .doce .precos-pg span { color: var(--verde) }
+
+    .rodape { margin-top: 24px; border-top: 2px dashed var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start }
+    .rodape .bloco { font-size: 12.5px; color: var(--ink); line-height: 1.5 }
+    .rodape .bloco b { color: var(--vinho) }
+    .rodape .pedir { background: #fbeede; border: 1px solid var(--gold); border-radius: 12px; padding: 12px 14px; text-align: center; flex: 1; min-width: 220px }
+    .rodape .pedir .t { font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--vinho); font-size: 16px }
+    .rodape .pedir .link { color: var(--vinho2); font-weight: 700; font-size: 13px; word-break: break-all; margin-top: 4px }
+    .boas { font-family: 'Great Vibes', cursive; font-size: 34px; color: var(--vinho2); text-align: center; margin-top: 16px }
+
+    .dica { max-width: 820px; margin: 10px auto 24px; color: #f6e4bb; text-align: center; font-size: 13px }
+    .dica b { color: #fff }
+
+    @media print {
+      body { background: #fff }
+      .dica { display: none }
+      .folha { border-color: var(--gold); margin: 0 auto; width: 100%; max-width: 100% }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dica">💡 Para salvar em PDF: aperte <b>Ctrl + P</b> → Destino <b>"Salvar como PDF"</b> → ligue <b>"Gráficos em segundo plano"</b> → Salvar.</div>
+
+  <div class="folha">
+    <div class="topo">
+      <div class="emoji">🎄 ❄️ 🎁</div>
+      <div class="tit">Cardápio de Natal</div>
+      <div class="marca">Eliane Falavena Doces</div>
+      <div class="aviso">🎄 Encomendas até 18/12 às 23:59 • vagas limitadas!</div>
+    </div>
+
+    <div class="cat">Tortas</div>
+    <p class="cat-nota">Fatias • 25cm 🍰</p>
+    <div class="grade" id="tortas"></div>
+
+    <div class="cat">Travessas</div>
+    <p class="cat-nota">P: 4 a 5 pessoas • G: 10 a 12 pessoas 🥄</p>
+    <div class="grade" id="travessas"></div>
+
+    <div class="cat">Guirlandas de Brownie</div>
+    <p class="cat-nota">P: 10 pessoas • M: 20 pessoas • G: até 40 pessoas 🎄</p>
+    <div class="grade g2" id="guirlandas"></div>
+
+    <div class="cat">Cake Box</div>
+    <p class="cat-nota">Bolos no pote • peso aproximado ✨</p>
+    <div class="grade g2" id="cakebox"></div>
+
+    <div class="rodape">
+      <div class="bloco">
+        <b>📲 Pix:</b> 11992524714<br>
+        <b>Titular:</b> Eliane Falavena Oliveira<br>
+        <b>📞 WhatsApp:</b> (11) 99252-4714<br>
+        <b>📍 Retirada:</b> Rua Bandeirantes, 92 — Ap 42, Bl 02 — Vila Conceição, Diadema<br>
+        <b>💰</b> Reserva com 50% • restante na entrega<br>
+        <b>🚚</b> Entregas/retiradas 24/12 até 13h
+      </div>
+      <div class="pedir">
+        <div class="t">🛒 Faça seu pedido online!</div>
+        <div class="link">sitesprobr.github.io/eliane-falavena-doces/natal.html</div>
+      </div>
+    </div>
+    <div class="boas">Boas Festas ♡</div>
+  </div>
+
+  <script src="menu-natal.js"></script>
+  <script>
+    function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
+
+    function doceSimples(it) {
+      var n = it[0], sub = it[1] || "", preco = it[2], foto = it[3] || "";
+      var el = document.createElement("div"); el.className = "doce";
+      if (foto) { var img = document.createElement("img"); img.src = encodeURI(foto); img.alt = n; el.appendChild(img); }
+      var corpo = document.createElement("div"); corpo.className = "corpo";
+      var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n; corpo.appendChild(nm);
+      if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; corpo.appendChild(d); }
+      var p = document.createElement("div"); p.className = "preco";
+      p.innerHTML = preco ? fmt(preco) : "<span class='combinar'>a combinar 💬</span>";
+      corpo.appendChild(p);
+      el.appendChild(corpo);
+      return el;
+    }
+
+    function docePotes(it) {
+      var n = it[0], sub = it[1] || "", pP = it[2], pG = it[3], foto = it[4] || "";
+      var el = document.createElement("div"); el.className = "doce";
+      if (foto) { var img = document.createElement("img"); img.src = encodeURI(foto); img.alt = n; el.appendChild(img); }
+      var corpo = document.createElement("div"); corpo.className = "corpo";
+      var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n; corpo.appendChild(nm);
+      if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; corpo.appendChild(d); }
+      var pp = document.createElement("div"); pp.className = "precos-pg";
+      pp.innerHTML = "P " + (pP ? "<span>" + fmt(pP) + "</span>" : "a combinar") + " &nbsp;•&nbsp; G " + (pG ? "<span>" + fmt(pG) + "</span>" : "a combinar");
+      corpo.appendChild(pp);
+      el.appendChild(corpo);
+      return el;
+    }
+
+    function doceTamanhos(it) {
+      var n = it[0], sub = it[1] || "", tamanhos = it[2] || [], foto = it[3] || "";
+      var el = document.createElement("div"); el.className = "doce";
+      if (foto) { var img = document.createElement("img"); img.src = encodeURI(foto); img.alt = n; el.appendChild(img); }
+      var corpo = document.createElement("div"); corpo.className = "corpo";
+      var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n; corpo.appendChild(nm);
+      if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; corpo.appendChild(d); }
+      var pp = document.createElement("div"); pp.className = "precos-pg";
+      pp.innerHTML = tamanhos.map(function (op) { return op[0] + " <span>" + fmt(op[2]) + "</span>"; }).join(" &nbsp;•&nbsp; ");
+      corpo.appendChild(pp);
+      el.appendChild(corpo);
+      return el;
+    }
+
+    (dataNatal.tortas || []).forEach(function (it) { document.getElementById("tortas").appendChild(doceSimples(it)); });
+    (dataNatal.travessas || []).forEach(function (it) { document.getElementById("travessas").appendChild(docePotes(it)); });
+    (dataNatal.guirlandas || []).forEach(function (it) { document.getElementById("guirlandas").appendChild(doceTamanhos(it)); });
+    (dataNatal.cakebox || []).forEach(function (it) { document.getElementById("cakebox").appendChild(doceSimples(it)); });
+  </script>
+</body>
+
+</html>
