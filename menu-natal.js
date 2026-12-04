@@ -11,7 +11,7 @@ var dataNatal = {
   travessas: [
     ["Maracujá com Chocolate", "Brownie, camada de chocolate 50% cacau junto com uma camada de recheio de maracujá e finalizado com geleia artesanal de maracujá. • Aprox. 1,800kg", 90, 170, "Captura de tela 2026-12-03 201739.png"],
     ["Bombom de Uva", "Camada de creme de ninho, uvas verdes sem sementes com outra camada de ninho. Ganache meio amargo finalizado com raspas de chocolate. • Aprox. 1,700kg", 75, 140, "Captura de tela 2026-12-03 202613.png"],
-    ["Ninho com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, camada de geleia artesanal de morango. Finalizado com creme de ninho e granulado branco. • Aprox. 1,800kg", 85, 140],
+    ["Ninho com Morango", "Creme de chocolate branco, mousse de ninho, biscoito champanhe, camada de geleia artesanal de morango. Finalizado com creme de ninho e granulado branco. • Aprox. 1,800kg", 85, 140, "Captura de tela 2026-12-03 221817.png"],
     ["Doce de Leite com Nozes", "Camada de creme de doce de leite, mousse de doce de leite, biscoito champanhe e camada de nozes triturada", 85, 160],
     ["Limão", "Base de biscoito, mousse de limão, ganache branco, granulado branco e raspas de limão", 80, 150, "Captura de tela 2026-12-03 192535.png"],
     ["Choco Brownie", "Camada de brownie, generosa camada de mousse de chocolate, junto com creme de chocolate 50% cacau. Finalizado com mais brownie e creme de chocolate. • Aprox. 1,500kg", 85, 160, "Captura de tela 2026-12-03 202627.png"]
