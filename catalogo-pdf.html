@@ -47,12 +47,12 @@
     .grade.g2 { grid-template-columns: repeat(2, 1fr) }
     .doce { border: 1px solid var(--line); border-radius: 12px; background: #fff; display: flex; flex-direction: column; align-items: center; break-inside: avoid; padding: 12px 10px }
     .doce img { width: 150px; max-width: 80%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; display: block; background: #f3e7d8; border: 3px solid var(--gold); margin-bottom: 8px }
-    .doce .corpo { display: flex; flex-direction: column; flex: 1; text-align: center; width: 100% }
+    .doce .corpo { display: flex; flex-direction: column; flex: 1; text-align: center; width: 100%; align-items: center }
     .doce .nome { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 15.5px; color: var(--vinho); line-height: 1.1 }
     .doce .desc { color: var(--muted); font-size: 10.5px; margin-top: 3px; flex: 1 }
     .doce .preco { color: var(--verde); font-weight: 800; font-size: 14px; margin-top: 7px }
     .doce .preco .combinar { color: var(--vinho2) }
-    .doce .precos-pg { margin-top: 7px; font-size: 12.5px; color: var(--ink); font-weight: 700 }
+    .doce .precos-pg { margin-top: 7px; font-size: 12.5px; color: var(--ink); font-weight: 700; text-align: center; line-height: 1.7 }
     .doce .precos-pg span { color: var(--verde) }
 
     .rodape { margin-top: 24px; border-top: 2px dashed var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start }
@@ -144,7 +144,7 @@
       var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n; corpo.appendChild(nm);
       if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; corpo.appendChild(d); }
       var pp = document.createElement("div"); pp.className = "precos-pg";
-      pp.innerHTML = "P " + (pP ? "<span>" + fmt(pP) + "</span>" : "a combinar") + " &nbsp;•&nbsp; G " + (pG ? "<span>" + fmt(pG) + "</span>" : "a combinar");
+      pp.innerHTML = "P " + (pP ? "<span>" + fmt(pP) + "</span>" : "a combinar") + "<br>G " + (pG ? "<span>" + fmt(pG) + "</span>" : "a combinar");
       corpo.appendChild(pp);
       el.appendChild(corpo);
       return el;
@@ -158,7 +158,7 @@
       var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n; corpo.appendChild(nm);
       if (sub) { var d = document.createElement("div"); d.className = "desc"; d.textContent = sub; corpo.appendChild(d); }
       var pp = document.createElement("div"); pp.className = "precos-pg";
-      pp.innerHTML = tamanhos.map(function (op) { return op[0] + " <span>" + fmt(op[2]) + "</span>"; }).join(" &nbsp;•&nbsp; ");
+      pp.innerHTML = tamanhos.map(function (op) { return op[0] + " <span>" + fmt(op[2]) + "</span>"; }).join("<br>");
       corpo.appendChild(pp);
       el.appendChild(corpo);
       return el;
