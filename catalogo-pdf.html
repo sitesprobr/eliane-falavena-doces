@@ -45,9 +45,9 @@
 
     .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px }
     .grade.g2 { grid-template-columns: repeat(2, 1fr) }
-    .doce { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; break-inside: avoid }
-    .doce img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #f3e7d8 }
-    .doce .corpo { padding: 9px 10px 11px; display: flex; flex-direction: column; flex: 1 }
+    .doce { border: 1px solid var(--line); border-radius: 12px; background: #fff; display: flex; flex-direction: column; align-items: center; break-inside: avoid; padding: 12px 10px }
+    .doce img { width: 150px; max-width: 80%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; display: block; background: #f3e7d8; border: 3px solid var(--gold); margin-bottom: 8px }
+    .doce .corpo { display: flex; flex-direction: column; flex: 1; text-align: center; width: 100% }
     .doce .nome { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 15.5px; color: var(--vinho); line-height: 1.1 }
     .doce .desc { color: var(--muted); font-size: 10.5px; margin-top: 3px; flex: 1 }
     .doce .preco { color: var(--verde); font-weight: 800; font-size: 14px; margin-top: 7px }
