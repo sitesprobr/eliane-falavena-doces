@@ -171,6 +171,24 @@
     .pix-pedido .pp-copiar.ok { background: #2e9e4f }
     .pix-pedido .pp-aviso { color: var(--muted); font-size: 11.5px; margin-top: 8px }
 
+    .confirma { position: fixed; inset: 0; z-index: 60; background: rgba(20,4,8,.75); display: none; align-items: center; justify-content: center; padding: 22px }
+    .confirma.aberto { display: flex }
+    .confirma-cx { background: var(--card); color: var(--ink); border: 3px solid var(--gold); border-radius: 22px; max-width: 440px; width: 100%; padding: 26px 22px; text-align: center; box-shadow: 0 16px 50px rgba(0,0,0,.5); animation: sobe .3s ease both }
+    @keyframes sobe { 0% { opacity: 0; transform: translateY(20px) scale(.96) } 100% { opacity: 1; transform: none } }
+    .confirma-cx .cf-check { width: 66px; height: 66px; border-radius: 50%; background: #eaf7ef; border: 3px solid var(--verde); color: var(--verde); font-size: 36px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px }
+    .confirma-cx h3 { font-family: 'Great Vibes', cursive; font-size: 36px; color: var(--vinho); margin: 4px 0 2px }
+    .confirma-cx .cf-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px }
+    .confirma-cx .cf-passos { text-align: left; background: #fbeede; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px }
+    .confirma-cx .cf-passos p { margin: 8px 0; font-size: 14px; color: #5a3030; display: flex; gap: 8px; align-items: flex-start }
+    .confirma-cx .cf-passos p b { color: var(--vinho) }
+    .confirma-cx .cf-destaque { background: #eaf7ef; border: 2px dashed var(--verde); border-radius: 14px; padding: 14px; margin-bottom: 16px }
+    .confirma-cx .cf-destaque .cf-d-rot { color: var(--ink); font-weight: 700; font-size: 13px }
+    .confirma-cx .cf-destaque .cf-d-val { color: var(--verde); font-weight: 800; font-size: 28px; margin-top: 2px }
+    .confirma-cx .cf-destaque .cf-d-leg { color: var(--muted); font-size: 12px; font-weight: 600; margin-top: 2px }
+    .confirma-cx .cf-btn { width: 100%; border: 0; border-radius: 999px; background: var(--vinho); color: #fff; font: 800 16px inherit; padding: 15px; cursor: pointer; margin-bottom: 8px }
+    .confirma-cx .cf-btn.zap { background: #25d366 }
+    .confirma-cx .cf-fechar { background: none; border: 0; color: var(--muted); font: 600 13px inherit; cursor: pointer; margin-top: 2px; text-decoration: underline }
+
     @media (prefers-reduced-motion: reduce) {
       .neve, .bar button, .bolinha, .drawer-rodape .btn { animation: none !important }
       .reveal { opacity: 1; transform: none }
@@ -290,11 +308,33 @@
     </div>
   </aside>
 
+  <div class="confirma" id="confirma">
+    <div class="confirma-cx">
+      <div class="cf-check">✓</div>
+      <h3>Reserva solicitada!</h3>
+      <p class="cf-sub">Falta só <b>1 passo</b> para garantir sua encomenda 🎄</p>
+      <div class="cf-destaque">
+        <div class="cf-d-rot">💰 Pague o sinal de 50% para confirmar:</div>
+        <div class="cf-d-val" id="cf-valor">R$ 0,00</div>
+        <div class="cf-d-leg">o restante você paga na entrega</div>
+      </div>
+      <div class="cf-passos">
+        <p>1️⃣ <span>Abra o <b>WhatsApp</b> (já foi aberto numa nova aba com seu pedido).</span></p>
+        <p>2️⃣ <span><b>Pague o Pix</b> do sinal e <b>envie o comprovante</b> no WhatsApp.</span></p>
+        <p>3️⃣ <span>Sua reserva só é <b>confirmada após o pagamento</b> do sinal. ♡</span></p>
+      </div>
+      <button class="cf-btn" id="cf-copiar" type="button">📋 Copiar código Pix do sinal</button>
+      <button class="cf-btn zap" id="cf-zap" type="button">📲 Abrir o WhatsApp de novo</button>
+      <button class="cf-fechar" id="cf-fechar" type="button">Fechar</button>
+    </div>
+  </div>
+
   <script src="menu-natal.js"></script>
   <script>
     var WHATS = "5511992524714";
     var qty = {};
     var pixTipo = "sinal";
+    var ultimaMsg = "";
 
     function fmt(v) { return "R$ " + v.toFixed(2).replace(".", ","); }
 
@@ -581,6 +621,14 @@
     document.getElementById("fechar").onclick = fecharCarrinho;
     document.getElementById("overlay").onclick = fecharCarrinho;
 
+    function abrirConfirma() {
+      var tv = totalValor();
+      var sinal = Math.round(tv * 50) / 100;
+      document.getElementById("cf-valor").textContent = fmt(sinal);
+      document.getElementById("confirma").classList.add("aberto");
+    }
+    function fecharConfirma() { document.getElementById("confirma").classList.remove("aberto"); }
+
     function val(id) { var e = document.getElementById(id); return e && e.value ? e.value.trim() : ""; }
     document.getElementById("finalizar").onclick = function () {
       if (!totalItens()) return;
@@ -603,7 +651,27 @@
       if (entrega) msg += "\nEntrega/retirada: " + entrega;
       if (obs) msg += "\nObservações: " + obs;
       msg += "\n\n🎄 Encomendas até 18/12 às 23:59 • reserva com 50% do valor.";
+      ultimaMsg = msg;
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
+      abrirConfirma();
+    };
+
+    document.getElementById("cf-fechar").onclick = fecharConfirma;
+    document.getElementById("cf-zap").onclick = function () {
+      if (ultimaMsg) window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(ultimaMsg), "_blank");
+    };
+    document.getElementById("cf-copiar").onclick = function () {
+      var btn = this;
+      var tv = totalValor();
+      var sinal = Math.round(tv * 50) / 100;
+      var valorPix = (pixTipo === "sinal") ? sinal : tv;
+      var codigo = gerarPix(valorPix);
+      function ok() { btn.textContent = "✓ Código copiado!"; setTimeout(function () { btn.textContent = "📋 Copiar código Pix do sinal"; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codigo).then(ok, function () { prompt("Copie o código Pix:", codigo); });
+      } else {
+        prompt("Copie o código Pix:", codigo);
+      }
     };
 
     (function () {
