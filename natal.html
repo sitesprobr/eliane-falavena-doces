@@ -136,12 +136,13 @@
     .overlay { position: fixed; inset: 0; background: rgba(20,4,8,.6); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
     .overlay.aberto { opacity: 1; pointer-events: auto }
 
-    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: #fffaf4; border-radius: 22px 22px 0 0; max-width: 620px; margin: 0 auto; max-height: 86vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(20,4,8,.4) }
+    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: #fffaf4; border-radius: 22px 22px 0 0; max-width: 620px; margin: 0 auto; height: 88vh; max-height: 88vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(20,4,8,.4) }
     .drawer.aberto { transform: translateY(0) }
-    .drawer-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px }
+    .drawer-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px; flex: none }
     .drawer-topo h3 { font-family: 'Great Vibes', cursive; font-size: 30px; margin: 0; color: var(--vinho) }
     .drawer-fechar { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--line); color: var(--vinho); font: 700 18px/1 inherit; cursor: pointer }
-    .drawer-itens { overflow-y: auto; padding: 4px 20px; flex: 1 }
+    .drawer-corpo { overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; min-height: 0 }
+    .drawer-itens { padding: 4px 20px }
     .drawer-itens .vazio { color: var(--muted); text-align: center; padding: 30px 0 }
     .drawer-total { padding: 8px 20px; font-weight: 700; color: var(--vinho); text-align: right; font-size: 16px }
     .ci { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); color: var(--ink) }
@@ -150,12 +151,12 @@
     .drawer-dados { padding: 6px 20px 2px }
     .drawer-dados label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; color: var(--ink) }
     .drawer-dados input { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fffaf4; color: var(--ink); font: 500 15px inherit; padding: 11px }
-    .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--line); background: #fff6ea; box-shadow: 0 -6px 18px rgba(20,4,8,.12) }
+    .drawer-rodape { padding: 14px 20px calc(16px + env(safe-area-inset-bottom, 0px)); border-top: 2px solid var(--line); background: #fff6ea; box-shadow: 0 -6px 18px rgba(20,4,8,.12); flex: none }
     .drawer-rodape .zap-aviso { text-align: center; color: var(--vinho); font-weight: 700; font-size: 13px; margin: 0 0 10px }
     .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 800 18px inherit; padding: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 18px rgba(37,211,102,.45); animation: pulsaZap 1.8s ease-in-out infinite }
     .drawer-rodape .btn:disabled { opacity: .5; animation: none; box-shadow: none }
     @keyframes pulsaZap { 0%,100% { transform: scale(1); box-shadow: 0 6px 18px rgba(37,211,102,.45) } 50% { transform: scale(1.03); box-shadow: 0 8px 24px rgba(37,211,102,.6) } }
-    .pix-pedido { margin: 0 20px 10px; background: #fbeede; border: 1px dashed var(--gold); border-radius: 14px; padding: 14px; text-align: center; display: none }
+    .pix-pedido { margin: 6px 20px 10px; background: #fbeede; border: 1px dashed var(--gold); border-radius: 14px; padding: 14px; text-align: center; display: none }
     .pix-pedido.ativo { display: block }
     .pix-pedido .pp-tit { font-weight: 800; color: var(--vinho); font-size: 15px; margin-bottom: 4px }
     .pix-pedido .pp-sub { color: var(--muted); font-size: 12px; margin-bottom: 10px }
@@ -250,36 +251,38 @@
       <h3>Seu pedido 🎄</h3>
       <button class="drawer-fechar" id="fechar" aria-label="Fechar">✕</button>
     </div>
-    <div class="drawer-itens" id="carrinho-itens"></div>
-    <div class="drawer-total" id="drawer-total"></div>
-    <div class="drawer-dados">
-      <label for="c-nome">Seu nome</label>
-      <input id="c-nome" type="text" placeholder="Nome completo">
-      <label for="c-tel">Telefone / WhatsApp</label>
-      <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
-      <label for="c-entrega">Entrega ou retirada?</label>
-      <input id="c-entrega" type="text" placeholder="Ex: retirada 24/12 ou entrega (endereço)">
-      <label for="c-obs">Observações (opcional)</label>
-      <input id="c-obs" type="text" placeholder="Ex: recado, ponto de referência...">
-    </div>
-    <div class="pix-pedido" id="pix-pedido">
-      <div class="pp-tit">📲 Pix do seu pedido</div>
-      <div class="pp-sub">Escolha quanto pagar agora, copie o código e pague no app do banco ♡</div>
-      <div class="pp-opcoes">
-        <div class="pp-op sel" id="op-sinal" data-tipo="sinal">
-          <div class="pp-op-rot">💰 Sinal (50%)</div>
-          <div class="pp-op-val" id="op-sinal-val">R$ 0,00</div>
-          <div class="pp-op-leg">para reservar</div>
-        </div>
-        <div class="pp-op" id="op-total" data-tipo="total">
-          <div class="pp-op-rot">✅ Total (100%)</div>
-          <div class="pp-op-val" id="op-total-val">R$ 0,00</div>
-          <div class="pp-op-leg">pagar tudo</div>
-        </div>
+    <div class="drawer-corpo">
+      <div class="drawer-itens" id="carrinho-itens"></div>
+      <div class="drawer-total" id="drawer-total"></div>
+      <div class="drawer-dados">
+        <label for="c-nome">Seu nome</label>
+        <input id="c-nome" type="text" placeholder="Nome completo">
+        <label for="c-tel">Telefone / WhatsApp</label>
+        <input id="c-tel" type="tel" placeholder="(00) 90000-0000">
+        <label for="c-entrega">Entrega ou retirada?</label>
+        <input id="c-entrega" type="text" placeholder="Ex: retirada 24/12 ou entrega (endereço)">
+        <label for="c-obs">Observações (opcional)</label>
+        <input id="c-obs" type="text" placeholder="Ex: recado, ponto de referência...">
       </div>
-      <div class="pp-code" id="pp-code"></div>
-      <button class="pp-copiar" id="pp-copiar" type="button">Copiar código Pix</button>
-      <div class="pp-aviso">Titular: Eliane Falavena Oliveira • valor já incluso no código</div>
+      <div class="pix-pedido" id="pix-pedido">
+        <div class="pp-tit">📲 Pix do seu pedido</div>
+        <div class="pp-sub">Escolha quanto pagar agora, copie o código e pague no app do banco ♡</div>
+        <div class="pp-opcoes">
+          <div class="pp-op sel" id="op-sinal" data-tipo="sinal">
+            <div class="pp-op-rot">💰 Sinal (50%)</div>
+            <div class="pp-op-val" id="op-sinal-val">R$ 0,00</div>
+            <div class="pp-op-leg">para reservar</div>
+          </div>
+          <div class="pp-op" id="op-total" data-tipo="total">
+            <div class="pp-op-rot">✅ Total (100%)</div>
+            <div class="pp-op-val" id="op-total-val">R$ 0,00</div>
+            <div class="pp-op-leg">pagar tudo</div>
+          </div>
+        </div>
+        <div class="pp-code" id="pp-code"></div>
+        <button class="pp-copiar" id="pp-copiar" type="button">Copiar código Pix</button>
+        <div class="pp-aviso">Titular: Eliane Falavena Oliveira • valor já incluso no código</div>
+      </div>
     </div>
     <div class="drawer-rodape">
       <p class="zap-aviso">👇 Toque no botão verde para enviar seu pedido 👇</p>
